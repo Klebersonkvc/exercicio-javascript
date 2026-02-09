@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>classificação de cinema</title>
+</head>
+<body>
+    <h1>Verificador de Categoria de Cinema</h1>
+
+    <input type="number" id="idade" placeholder="Digite a idade" min="0">
+    <!--<input> barra de digitação para idade.
+    type="number" só aceita números-->
+    <!--id="idade" identificador para usar no JS-->
+    <!--placeholder texto que aparece antes de digitar-->
+    <!--min="0" impede idade negativa-->
+    <button id="btnVerificar">Verificar Categoria</button>
+    <!--botão que o usuário vaiclicar-->
+    <p id="resultado"></p>
+    <!--parágrafo vazio para mostrar a categoria-->
+    <script>
+        let btn = document.getElementById('btnVerificar');
+        //getElementById('btnVerificar') -> pega o botão
+        //let btn -> guarda o botão na variavel para usar depois
+        btn.addEventListener('click', function() {
+            //adiciona uma listener que roda quando o botão for clicado
+            let valor = document.getElementById('idade').value;
+            //recupera o texto digitado no input (ainda é string)
+            let idade = Number(valor);
+            //converte a string para número (pode ser Nan se o usuario não digitar número válido)
+            if (isNaN(idade)) {
+                //validação: se não for número. mostra erro e sai da função
+                document.getElementById('resultado').innerText = "digite um número válido";
+                //innerText altera o texto do parágrafo
+                return;
+                //retorna, sai da função
+            }
+    
+            if (idade < 12) {
+                //se idade menor que 12
+                document.getElementById('resultado').innerText = 'Criança: filme livres';
+                //mostra categoria criança
+
+            } else if (idade <= 17) {
+                //se idade entre 12 e 17
+                document.getElementById('resultado').innerText = 'Adolescente: filme 12+';
+                //mostra categoria adolescente
+            } else if (idade <= 64) {
+                //se idade entre 18 e 64
+                document.getElementById('resultado').innerText = 'Adulto: filme 18+';
+                //mostra categoria adulto
+            } else {
+                //se idade 65 ou mais 
+                document.getElementById('resultado').innerText = 'Idoso: filme para todas as idades';
+                //mostra a categoria idoso
+                // Começamos verificando a idade menor 
+                // Depois else if para faixas intermediárias
+                // finalmente else para idade ≥ 60
+            }
+        });
+        
+    </script>
+    
+ 
+</body>
+</html>

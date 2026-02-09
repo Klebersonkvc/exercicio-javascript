@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculador de Desconto</title>
+</head>
+<body>
+    <h1>Calculadora de Desconto</h1>
+
+    <input type="number" id="precoOriginal" placeholder="Digite o preço original (R$)" min="0" step="0.01">
+    <!--Digite o valor original-->
+    <input type="number" id="percentualDesconto" placeholder="Digite o percentual de desconto (%)" min="0" step="0.01">
+    <!--Digite o percentual de desconto-->
+    <button id="btnCalcularDesconto">Calcular desconto</button>
+    <!--botão de desconto-->
+    <p id="resultado"></p>
+    <!--Paragrafo onde aparece o desconto-->
+    <script>
+            
+            let btn = document.getElementById('btnCalcularDesconto');
+            btn.addEventListener('click', function(){
+             let valorPrecoOriginal = document.getElementById('precoOriginal').value;
+             let valorPercentualDesconto = document.getElementById('percentualDesconto').value;
+             let precoOriginal = Number(valorPrecoOriginal);
+             let percentualDesconto = Number(valorPercentualDesconto);
+             if (isNaN(precoOriginal) || isNaN(percentualDesconto) || percentualDesconto < 0 || percentualDesconto > 100) {
+                document.getElementById('resultado').innerText = "Digite valores válidos para preço original e percentual de desconto";
+                return;
+
+
+             } else {
+                let valorDesconto = (percentualDesconto / 100) * precoOriginal;
+                let precoOriginalComDesconto = precoOriginal - valorDesconto;
+                valorDesconto = valorDesconto.toFixed(2);
+                precoOriginalComDesconto = precoOriginalComDesconto.toFixed(2);
+
+                document.getElementById('resultado').innerText = `Valor do desconto R$: ${valorDesconto} - Preço com desconto R$: ${precoOriginalComDesconto}`;
+                //mostra o resultado com template string
+             }
+            });
+        
+    </script>
+
+</body>
+</html>

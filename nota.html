@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificar Nota</title>
+</head>
+<body>
+    <h1>Verificador de Nota</h1>
+     <!--Título visivel na pagina.-->
+    <input type="number" id="nota" placeholder="Digite a nota (0-10)" step="0.1" min="0" max="10">
+    <!--Campo para digitar a nota; step permite décimos, mim/max ajudam a limitar valores.-->
+    <button id="btnVerificar">Verificar</button>
+    <!--Botão que o usuário vai clicar.-->
+    <p id="resultado"></p>
+    <!--Parágrafo vazio onde vamos escrever o resultado.-->
+    <script>
+        //Inicio do JavaScript embutido.
+        let btn = document.getElementById('btnVerificar');
+        // Pega o botão pelo ID e guarda numa constante para usar depois.
+        btn.addEventListener('click', function() {
+            //Adiciona uma listener que roda quando o botão for clicado.
+            let valor = document.getElementById('nota').value;
+            //Recupera o texto digitado no input (ainda é string).
+            let nota = Number(valor);
+            //converte a string para número (pode ser NaN se o usuário não digitou número válido).
+            if (isNaN(nota)) {
+                document.getElementById('resultado').innerText = 'Digite um número válido';
+                return;
+            }
+            //Validação: se não for número, mostra erro e sai da função.
+            if (nota >= 7) {
+                document.getElementById('resultado').innerText = 'Aprovado';
+            } else if (nota >= 5) {
+                document.getElementById('resultado').innerText = 'Recuperação';
+
+            } else {
+                document.getElementById('resultado').innerText = 'Reprovado';
+            }
+        });
+        // As comparações em ordem: primeiro testa >=7, depois >=5 (já sabemos aqui que é <7), senão é <5.
+        //Fechamento do JavaScript embutido.
+    </script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dom</title>
+    <style>
+        body {
+            background-color: aqua;
+            color: blue;
+            font: normal 18px Arial;
+        }
+        .destaque {
+            font-weight: bold;
+            color: purple;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="titulo-principal">Iniciando aula</h1>
+    <p class="introdução">aqui vem o resultado</p>
+    <p class="introdução"> aprender a usar o <strong>Dom</strong></p>
+    <div id="minha-caixa">
+        <p>paragrafo dentro da div</p>
+        <button id="btn-muda-cor">Mudar cor</button>
+
+    </div>
+
+    <script>
+     console.log("--Acessamdo elementos do Dom")
+
+     //-- acessando por ID
+     //-- metodo getElementById()
+
+     const titulo = document.getElementById('titulo-principal');
+     console.log("Elemento com ID 'titulo-principal':", titulo);
+     //-- muda o texto do titulo
+     titulo.textContent = 'Acessando elemento com javascript!';
+
+     //-- acessando por Tag
+     //-- metodo getElementsByTagName()
+     const todosOsParagrafos = document.getElementsByTagName('p');
+     console.log('todos os paragrafos:', todosOsParagrafos);
+     //-- mostra quantos paragrafos existem
+     console.log(`existem ${todosOsParagrafos.length} paragrafos na pagina`);
+     //-- acessa o paragrafo especifico, muda a cor do texto
+     todosOsParagrafos[2].style.color = 'green';
+
+     //-- Acessando por Classe
+     //-- Metodo getElementsByClassName()
+     //-- retorna uma coleção (lista) de elementos com Classe
+     const paragrafosIntroducao = document.getElementsByClassName('introdução');
+     console.log("Paragrafos com classe 'introdução':", paragrafosIntroducao);
+     //-- mudar o texto do primeiro paragrafo da classe
+     paragrafosIntroducao[0].innerHTML = 'agora o texto foi alterado do meu HTML';
+
+     // -- Acessando com slectores CSS (Os mais versateis)
+     //-- metodo: querySelector() 
+     //-- retorna apenas o primeiro elemento que corresponde ao seletor CSS
+     const primeiroParagrafo = document.querySelector('p');
+     console.log("primeiro paragrafo da pagina (p):", primeiroParagrafo);
+     const elementoComDestaque = document.querySelector('.introdução strong');
+     console.log("Elemento strong dentro de introdução: ", elementoComDestaque);
+     //-- exemplo de uso: adiciona uma classe no CSS
+     elementoComDestaque.classList.add('destaque');
+
+     //-- metodo querryselectorAll()
+     //-- retorna uma lista com todos os elementos que correspondem ao seletor CSS
+     const todosOsParagrafosdaDiv = document.querySelectorAll('#minha-caixa p');
+     console.log("Paragrafos dentro da div:", todosOsParagrafosdaDiv);
+
+     //-- exemplo de uso de uso: itera sobre para mudar o estilo de todos
+     todosOsParagrafosdaDiv.forEach(p => {
+        p.style.fontSize = '35px';
+     });
+
+     // -- adcionando um evento para interagir com o Dom
+    const botao = document.querySelector('#btn-muda-cor');
+    const caixa = document.querySelector('#minha-caixa');
+
+    botao.addEventListener('click',() => {
+        caixa.style.backgroundColor = 'lightgreen';
+        caixa.querySelector('p').textContent = 'A cor da caixa mudou!!';
+    });
+
+    </script>
+</body>
+</html>
